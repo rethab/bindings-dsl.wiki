@@ -1,0 +1,173 @@
+=== Functions and macros
+
+The easier of then are regular functions, those for which there is
+a function prototype available and that are linked at build or run
+time. Those are described with macro //#ccall//.
+
+{{{
+struct mytype {
+  ...
+};
+
+void work_my_struct (mytype *p, double v, int c);
+}}}
+
+If the above function prototype is what you see in a header file
+or documentation, this is how it will be described.
+
+{{{
+#ccall work_my_struct , Ptr <mytype> -> CDouble -> CInt -> IO ()
+}}}
+
+You will have two names available in Haskell after this function,
+one typed as a Haskell function (with its original name prefixed
+with {{{c'}}}), and the other as a function
+pointer (prefixed with {{{p'}}}).
+
+{{{
+c'work_my_struct :: Ptr C'mytype -> CDouble -> CInt -> IO ()
+p'work_my_struct :: FunPtr (Ptr C'mytype -> CDouble -> CInt -> IO ())
+}}}
+
+Both will be set to expect the default calling convention
+for your system C compiler. Haskell FFI, though, also allows other
+calling conventions to be used, and lists a few identifiers to
+represent them, like //stdcall// for Pascal convention. If
+you want an explicity calling convention instead of {{{ccall}}}
+default, you can use {{{#callconv}}}.
+
+{{{
+#callconv work_my_struct , ccall , Ptr <mytype> -> CDouble -> CInt -> IO ()
+}}}
+
+Note how to describe the various types
+involved. For all types Haskell FFI already defines names to
+we use those names. That holds for //CDouble// (//double//),
+//CInt// (//int//), //CUShort// (//unsigned short//) and all
+others you can find in standard modules //Foreign.C.Types// and
+//Foreign.C.String//. And, for all types you described using
+//bindings-DSL//, enclose their names into angle brackets,
+using only their "given name", i.e., with //struct mytype// you
+only need to type //<mytype>//.
+
+A comma is used to separate the function name from its type. The full
+declaration follows the rules of typing foreign functions. If you are
+not familiar with those rules, any references or tutorials about Haskell
+FFI will guide you in understanding them. One choice you usually have
+is to whether the final result of your function should be an //IO//. For
+good maintenance, we recommend that you always use //IO//, otherwise the
+effort needed to verify your library will be increased by the time used
+to imagine all possible circunstances where a hidden side-effect in any
+of your non-//IO// functions could cause harm.
+
+----
+
+A different problem is posed by inline functions. Since they may
+not exist except as a compile time "hint", we need to define a new
+function around it. Let's start with a simple example.
+
+{{{
+inline int mod_10 (int x) {return x % 10;}
+}}}
+
+In your Haskell module, write what is shown below.
+
+{{{
+#cinline mod_10 , CInt -> IO CInt
+}}}
+
+Except for its name, and for lacking a corresponding Haskell
+function pointer, //#cinline// works exactly like //#ccall//. However,
+you'll need the support of a bindings-DSL macro in a C source file.
+
+{{{
+#include <bindings.cmacros.h>
+
+BC_INLINE1(mod_10,int,int)
+}}}
+
+The general case for inline functions can be deduced from
+this example. Any inline function will be described using
+//#cinline// the same way a regular function would be described
+using //#ccall//. For each of them there should be a corresponding
+macro in a C source file built with your package.
+
+{{{
+#include <bindings.cmacros.h>
+
+BC_INLINE0(function_name,return_value)
+BC_INLINE1(function_name,parameter_1,return_value)
+BC_INLINE2(fn,p1,p2,ret)
+BC_INLINE3(fn,p1,p2,p3,ret)
+BC_INLINE4(fn,p1,p2,p3,p4,ret)     /* etc. */
+}}}
+
+There are also macros for functions returning //void//.
+
+{{{
+#include <bindings.cmacros.h>
+
+BC_INLINE0VOID(fn)
+BC_INLINE1VOID(fn,p1)
+BC_INLINE2VOID(fn,p2)     /* etc. */
+}}}
+
+----
+
+The final case to be approached involves bindings to C macros. As
+a general rule, we sugest that you deal with them as if they were
+inline functions, with the added task of choosing well defined
+types with which and only with which a macro will deal.
+
+{{{
+struct s1 {int x1,x2,x3;};
+struct s2 {long x1,x2,x3;};
+struct s3 {float x1,x2,x3;};
+
+#define PLAY(p) (p->x3 = p->x1 + p->x2)
+}}}
+
+For this example, we'll choose //float//.
+
+{{{
+-- Haskell side.
+
+#cinline PLAY , Ptr <s3> -> IO CFloat
+}}}
+
+Note that this call do return a //float// value, due to the way
+value attribution is defined in C (i.e., you can actually say
+//float y; y = PLAY(pointer);//).
+
+{{{
+/* C side. */
+
+BC_INLINE1(PLAY,float,float)
+}}}
+
+This handling of macros as inline functions could fail when a
+macro isn't written to take a parameter list.
+
+{{{
+int get_value(int);
+void assert_condition(void);
+#define VALUE (value(1))
+#define TEST (assert_condition())
+}}}
+
+To address that
+situation, use {{{_}}} as the number of parameters in {{{BC_INLINE}}}.
+
+{{{
+BC_INLINE_(VALUE,int)
+BC_INLINE_VOID(TEST)
+}}}
+
+In most practical situations, when writing bindings to well
+designed libraries, there are very few situations where the best
+types to choose for an important macro are not well defined.
+When that happens, we sugest that you complement any missing
+functionality outside your Haskell binding module or package to
+avoid mixing your code with the code mirrored from an external
+library, as that would require specific documentation and error
+checking.

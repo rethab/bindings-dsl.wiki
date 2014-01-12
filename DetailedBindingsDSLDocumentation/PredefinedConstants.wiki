@@ -1,0 +1,122 @@
+=== Predefined constants
+
+For the purpose of this documentation section we'll only call
+constants those values that are already established before compile
+time or runtime. This distinction is important because libraries
+may define macros with values that, although constant for the life
+time of a program, are determined at runtime, and should be dealt
+with like a special kind of inline function.
+
+Most common constants have integer values. They
+include both preprocessor constants and enumerations.
+
+{{{
+#define NUMBER 3
+#define OTHER 35
+
+enum {
+  BEGINNING = 0,
+  MIDDLE,
+  AFTER_MIDDLE,
+  LAST
+}
+}}}
+
+The code above is mapped to the following macros.
+
+{{{
+#num NUMBER
+#num OTHER
+#num BEGINNING
+#num MIDDLE
+#num AFTER_MIDDLE
+#num LAST
+}}}
+
+Such C language values are usually quite flexible when attributed
+to variables or used in expressions. //#num// respects that,
+and all those values are typed in Haskell as //forall a. Num a
+~=~> a//. The limits for constants defined with //#num// are the
+smaller number a maximum size integer from your build environment
+can hold, for the lower bound, and the bigger number a maximum size
+unsigned integer can hold, for the upper bound.
+
+----
+
+Floating point constants are common in numerical libraries.
+
+{{{
+#define HALF 0.5
+#define ONE_THIRD (1.0/3.0)
+
+static const double almost_pi = 3.14;
+}}}
+
+Use //#fractional// for such values.
+
+{{{
+#fractional HALF
+#fractional ONE_THIRD
+#fractional almost_pi
+}}}
+
+The lower and upper bound for values in //#fractional// are the
+same as the limits of //long double// in your build environment.
+All values described with //#fractional// are typed in Haskell as
+//forall a. Fractional a ~=> a//.
+
+----
+
+There are also constants that are pointers.
+
+{{{
+#define NULL ((void*)0)
+}}}
+
+Use //#pointer// with them.
+
+{{{
+#pointer NULL
+}}}
+
+They will be typed as //forall a. Ptr a// in Haskell,
+and can so be used in any place where a pointer type would be expected.
+
+If a constant is used as a function pointer, it should be
+described with //#function_pointer//, which will make it into a
+//forall a. FunPtr a//.
+
+The caveat to take note here is about the distinction between
+integer and pointer values. It's common that functions in C
+expecting pointers or function pointers accept special values,
+usually 0 or (-1), for specific behavior. If constants that are
+going to be used like that are described with //#num// they
+won't be usable as pointers, or function pointers, in Haskell.
+Sometimes, compromises have to be made. When
+mapping the standard C library, //NULL// would probably be described with
+//#pointer//. As a consequence, you would not be able to use it
+without a cast in a place where a function pointer is expected.
+
+----
+
+String constants deserve special care.
+
+{{{
+#define NAME1 "Antônio"
+}}}
+
+{{{NAME1}}} is a preprocessor constant, and it is a pointer. It
+can't be refered to by //#pointer//, though, since it's value
+(i.e., the exact place in memory where that string is allocated)
+is defined at compile time.
+
+The best way to deal with such constants is to consider them
+global arrays.
+
+{{{
+#globalarray NAME1 , CChar
+}}}
+
+You can see details on that looking at the documentation
+section dealing with [[DetailedUsageGuide/GlobalVariablesAndConstants|global variables]].
+

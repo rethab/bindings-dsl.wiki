@@ -1,0 +1,63 @@
+== Tips and questions ==
+
+=== How can I deal with C unions?
+
+We used to provide special macros for members of unions,
+{{{#union_field}}} and {{{#union_array_field}}}. However, they were
+optional and, when used incorrectly, could provide wrong values without
+warning. We decided to eliminate them. If you want to check values of
+unions, you should manipulate fields using their pointers.
+
+{{{
+#!C
+/* C header */
+
+typedef union {
+	int x;
+	struct {
+		char a;
+		short b;
+	} y;
+};
+}}}
+
+{{{
+{- Haskell with bindings-DSL -}
+
+#starttype union_example
+#field x , CInt
+#field y.a , CChar
+#field y.b , CShort
+#stoptype
+}}}
+
+{{{
+{- Inside a Haskell IO monad -}
+
+with (C'union_example 0 0 0) $ \ptr -> do
+	poke (p'union_example'y'a ptr) 1
+	poke (p'union_example'y'b ptr) 1
+	peek ptr
+  >>= (putStrLn . show)
+
+	==> C'union_example {c'union_example'x = 65537, c'union_example'y'a = 1, c'union_example'y'b = 1}
+}}}
+
+=== How can I deal with Windows libraries using {{{stdcall}}}? ===
+
+If you are using bindings-DSL to write bindings to a
+[[http://en.wikipedia.org/wiki/Windows|Windows]] library, you should be
+careful about its
+[[http://en.wikipedia.org/wiki/Calling_convention|calling convention]].
+Setting {{{stdcall}}} to all functions in
+a library interface is an usual (although not required) practice
+in that operating system. So, bindings-DSL recognizes a macro named
+{{{BINDINGS_STDCALLCONV}}}. If that macro is set, all functions defined
+with {{{#ccall}}} will use {{{stdcall}}}. Also, all callback types declared
+with {{{#callback_t}}} will expect pointers to {{{stdcall}}} functions.
+
+If just some functions do not use {{{stdcall}}}, you can still use
+{{{#callconv}}} macro with {{{ccall}}} as convention parameter. That is
+what you could do if you want to mix bindings to library code with
+bindings to your own C code to be compiled by Cabal. The same applies
+to {{{#callbackconv}}}.

@@ -1,0 +1,22 @@
+name:                doctest
+version:             0.1.0.0
+-- synopsis:            
+-- description:         
+-- license:             
+license-file:        DUMMY_LICENSE
+-- author:              
+-- maintainer:          
+-- copyright:           
+-- category:            
+build-type:          Simple
+cabal-version:       >=1.8
+
+library
+  hs-source-dirs: src
+  exposed-modules:     
+    DocTest
+  include-dirs: src/
+  c-sources: src/DocTest.c
+  build-depends:       base ==4.6.*, bindings-DSL >=1.0.17
+  extensions:
+    ForeignFunctionInterface

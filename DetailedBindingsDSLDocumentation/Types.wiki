@@ -1,0 +1,260 @@
+=== Types
+
+Before you try to map a C type to a Haskell type, you should
+first check if it's not already available. You will find the
+complete list of predefined types in modules //Foreign.C.Types//
+and //Foreign.C.String//. This is optional, but avoids writing
+duplicate names at every library.
+
+After standard types, the most simple to handle are //incomplete
+types//. Those are types for which you have no size information,
+i.e., you are only going to hold them using pointers. Use
+//#opaque_t// macro with them.
+
+One example of such usage would be standard C //FILE//
+struct, which can be created by //fopen()// and eliminated by
+//fclose()//. Although that type is already available in Haskell
+standard FFI modules, we can still use it just as an example.
+
+{{{
+#opaque_t FILE
+}}}
+
+As there is no size information and consequently no //Storable//
+class instance you won't be able to allocate memory for a given
+number of elements of such types.
+
+Sometimes, even if a type definition isn't actually incomplete,
+library documentation may tell you not create instances of such
+type yourself. In those situations, it's recommended that you
+still describe that type using //#opaque_t//.
+
+There are types a library documentation may say you should use
+without taking into account their definition, but you're still
+required to allocate memory for their instances. An example would
+be Posix //pthread_attr_t//. One such type is declared as a
+structure, but we leave its field list empty. (More on structures
+later.)
+
+{{{
+#starttype pthread_attr_t
+#stoptype
+}}}
+
+----
+
+Integer types are described with //#integral_t//. Here we use
+//integer types// in the same meaning used in ISO C standard,
+i.e., the set of types including character types, signed and
+unsigned integers, and enumerations.
+
+{{{
+typedef counter int;
+typedef HANDLE uint32_t;
+
+typedef enum directions1 {
+  RIGHT,
+  LEFT,
+  TOP,
+  BOTTOM
+} directions2;
+}}}
+
+Of course, if you knew in advance what exactly is the integer type
+a C type maps to you could just use it instead. But libraries can
+sometimes change that correspondence depending on platform or
+version changes.
+
+{{{
+#integral_t counter
+#integral_t HANDLE
+
+#integral_t enum directions1
+#integral_t directions2
+#num RIGHT
+#num LEFT
+#num TOP
+#num BOTTOM
+}}}
+
+Note that libraries sometimes change not only size of such types,
+but actually make then into pointers or even floating types.
+//#integral_t// macro is prepared to handle those cases in a
+transparent way.
+
+----
+
+Function types are usually defined to type callback functions.
+Because of this frequent use, the macro that describes such types
+is named //#callback_t//.
+
+{{{
+#callback_t call_me , Ptr () -> CSize -> IO ()
+}}}
+
+Macro use above will get you a type for a Haskell //FunPtr//
+to functions in the form //:: Ptr -> CSize -> IO ()//,
+which can be passed to C function bindings in places
+where a //void(*)(void*,size_t)// function pointer would be
+expected. You also get //wrapper// and //dynamic// functions (as
+[[http://www.haskell.org/onlinereport/haskell2010/haskellch8.html#x15-1610008.5|defined]]
+in Haskell report) to convert between such function pointers and
+compatible Haskell functions, respectively named after the callback type
+with prefixes {{{mk'}}} and {{{mK'}}}.
+
+If you need to specify the calling convention, you can also
+use {{{#callbackconv}}}.
+
+{{{
+#callbackconv call_me , ccall , Ptr () -> CSize -> IO ()
+}}}
+
+----
+
+The basic macros you need to describe C structures are
+//#starttype//, //#stoptype// and //#field//. //~#starttype//
+starts the description, and states the name of the corresponding
+C structure. The name should bring any prefix keyword you would
+use in C when declaring a variable an instance of such structure,
+like //struct// or //union// (or nothing when a //typedef// has
+been used). Each field should then be listed, in any order, and it
+is not required that you list all of them, or any of them at all.
+Macro //#stoptype// marks the end of the declaration.
+
+{{{
+#starttype struct tm
+#field tm_hour , CInt
+#field tm_year , CInt
+#field tm_yday , CInt
+#stoptype
+}}}
+
+After describing a structure this way, you get a corresponding Haskell
+type as an instance of class //Storable//. You also get a function for
+each field that, given a pointer to a value of such type, returns a
+pointer to that field.
+
+There's support for some intricate field descriptions. Suppose
+you have the struct below.
+
+{{{
+struct test {
+    int n;
+    double (* calc) (struct test *, double x, int c);
+    struct {
+        long *z;
+        struct test *s;
+    } sub[4];
+};
+}}}
+
+Then the following is a valid declaration.
+
+{{{
+#starttype struct test
+#field n , CInt
+#field calc , FunPtr (Ptr <test> -> CDouble -> CInt -> IO CDouble)
+#field sub[0].z , Ptr CLong
+#field sub[0].test , Ptr <test>
+#field sub[2].test , Ptr <test>
+#field sub[3].z , Ptr CLong
+#stoptype
+}}}
+
+----
+
+When a struct field is declared as an array, you should use
+//#array_field// instead of //#field//.
+
+{{{
+struct with_array {
+   char v[5][2][4];
+   struct test *array_pointer;
+   struct test proper_array[10][15];
+};
+}}}
+
+Struct //with_array// is described like below.
+
+{{{
+#starttype struct with_array
+#array_field v , CChar
+#field array_pointer , Ptr <test>
+#array_field proper_array , <test>
+#stoptype
+}}}
+
+There are a few details to note. The first, of course, is that {{{struct
+test}}}, used in {{{with_array}}} fields, shall also be described using
+//#starttype//~///#stoptype// for this to work. Also, one should not
+confuse pointers and arrays. Pointers, like //array_pointer// above,
+can be assigned to, and are handled like other fields.  Arrays occupy
+space in struct instances equal to the array size, and it's not possible
+to assign to them a different memory address. They will be mapped to
+lists in Haskell, consistently with //Foreign.Marshal.Array//.
+
+The size of an array should not be specified, as they are detected
+automatically. Also, there's no need to be concerned with
+range problems when //poke//ing to such structs. If a list in
+Haskell is bigger than the array size it should fit in, //poke//
+implementation will ensure only the first elements of the list
+will be saved. In the example above, if you try to use an infinite
+list in the field corresponding to //proper_array//, only 150 (10*15)
+elements would be stored.
+
+C language ISO standard from 1999 defines a special field, named
+a //flexible array member//. It's an array with an unspecified
+size at the end of a struct, that can be used to access blocks of
+allocated memory.
+
+{{{
+struct flexible {
+   size_t n;
+   int p[];
+};
+
+struct flexible *f;
+f = malloc (sizeof(struct flexible) + sizeof(int[40]));
+f->n = 40;
+for (int i=0;i<f->n;i++) do_something(f->p[i]);
+}}}
+
+This can be included in a struct description.
+
+{{{
+#starttype struct flexible
+#field n , CSize
+#flexible_array_member p , CInt
+#stoptype
+}}}
+
+When using //peek//, the corresponding list field will always be an
+empty list. When using //poke//, the full contents of the list field
+will be saved to memory, without range checking.
+
+----
+
+The last macro we show is used to name synonyms for existing
+types.
+
+{{{
+typedef struct {
+  int a;
+  char b;
+} name_struct;
+
+typedef name_struct other_name;
+}}}
+
+When you know a C type name is supposed to be just
+a synonym to another, you can say that with //#synonym_t//.
+
+{{{
+#starttype name_struct
+#field a , CInt
+#field b , CChar
+#stoptype
+
+#synonym_t other_name , <name_struct>
+}}}
+

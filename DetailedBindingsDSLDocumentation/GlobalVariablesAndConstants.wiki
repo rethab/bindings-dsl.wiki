@@ -1,0 +1,66 @@
+=== Global variables
+
+A global variable should be described with //#globalvar//.
+
+{{{
+#globalvar measure , CDouble
+}}}
+
+What you get after that example is a Haskell //Ptr CDouble// that
+you can use to access that variable.
+
+{{{
+enum my_enum {V1,V2,V3};
+
+extern enum my_enum global_option;
+}}}
+
+You can also use types defined with //bindings-DSL// macros,
+following the rule of enclosing then into angle brackets to
+distinguish them from standard types.
+
+{{{
+#integral_t enum my_enum
+#globalvar global_option , <my_enum>
+}}}
+
+----
+
+In the special case of arrays, we use //#globalarray//.
+
+{{{
+extern int numbers[];
+extern char name[];
+extern char *another_name;
+}}}
+
+The difference between an array and a pointer is that arrays are
+always read-only pointers.
+
+{{{
+#globalarray numbers , CInt
+#globalarray name , CChar
+#globalvar another_name , Ptr CChar
+}}}
+
+As with macros and inline functions global arrays need helper
+C functions. The convention is to name then after the array,
+prefixing the name with //array_//.
+
+{{{
+/* C helper source. */
+
+int *array_numbers (void) {return numbers;}
+char *array_name (void) {return name;}
+}}}
+
+There is a macro to write those functions for you.
+
+{{{
+/* C helper source. */
+
+BC_GLOBALARRAY(numbers,int)
+BC_GLOBALARRAY(name,char)
+}}}
+
+

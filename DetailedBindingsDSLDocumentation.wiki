@@ -1,0 +1,20 @@
+== Detailed usage guide
+
+There are bindings-* packages available
+in bindings-DSL repository. Their source code (like
+[[https://bitbucket.org/mauricio/bindings-dsl/src/master/bindings-sqlite3|bindings-sqlite3]]
+or
+[[https://bitbucket.org/mauricio/bindings-dsl/src/master/bindings-glib|bindings-glib]])
+can be used as an example of how to use its macro set.
+
+=== [[DetailedBindingsDSLDocumentation/PredefinedConstants|Predefined constants]]
+
+=== [[DetailedBindingsDSLDocumentation/FunctionsAndMacros|Functions and macros]]
+
+=== [[DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants|Global variables and constants]]
+
+=== [[DetailedBindingsDSLDocumentation/Types|Types]]
+
+=== [[DetailedBindingsDSLDocumentation/MacroReference|Macro reference]]
+
+=== [[DetailedBindingsDSLDocumentation/TipsAndQuestions|Tips and questions]]

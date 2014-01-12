@@ -1,0 +1,103 @@
+== Macro reference
+
+=== ~#include <bindings.dsl.h>
+
+Include the header file from //bindings-DSL//
+package containing all macro definitions.
+[[ModuleHeader|//More...//]]
+
+=== ~#strict_import
+
+Imports all Haskell modules needed by
+bindings-DSL. [[ModuleHeader|//More...//]]
+
+=== ~#include <bindings.cmacros.h>
+
+Used in C source code, imports bindings-DSL
+C macros. [[ModuleHeader|//More...//]]
+
+=== ~#num
+
+Maps constants to values of types that are //Num// instances.
+[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+
+=== ~#fractional
+
+Maps constants to values of types that are //Fractional// instances.
+[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+
+=== ~#pointer
+
+Maps constants to values of type //forall a. Ptr a//.
+[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+
+=== ~#function_pointer
+
+Maps constants to values of type //forall a. FunPtr a//.
+[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+
+=== ~#ccall
+
+Describe foreign functions.
+[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+
+=== ~#callconv
+
+Describe foreign functions, allowing a choice of calling convention.
+[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+
+=== ~#cinline
+
+Describe foreign functions that are inlined functions or macros.
+[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+
+=== ~#globalvar
+
+Describe global variables.
+[[DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants|//More...//]]
+
+=== ~#globalarray
+
+Describe global variables that are arrays.
+[[DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants|//More...//]]
+
+=== ~#integral_t
+
+Describe foreign types that maps naturally to integer types.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#opaque_t
+
+Describe incomplete types.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#synonym_t
+
+Declare foreign type names that are actually
+just synonyms for other foreign types.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#callback_t
+
+Describes function pointer types. ({{{#callback}}}
+is a deprecated name for {{{#callback_t}}}.)
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#starttype, #stoptype, #field
+
+Used to describe structures.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#array_field
+
+Alternative to //#field// that is used to
+describe array fields.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+
+=== ~#flexible_array_member
+
+Alternative to //#field// that is used to
+mimic the //flexible array member// feature
+as introduced by C99 ISO standard.
+[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+

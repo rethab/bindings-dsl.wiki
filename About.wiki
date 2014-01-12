@@ -1,0 +1,15 @@
+== About bindings-* packages and bindings-DSL ==
+
+This is a set of low level bindings packages to C libraries I've released
+to Hackage, intended to make it easier for me and others who want to
+create Haskell higher level modules on top of them.
+
+I've put together a helper library of C macros, bindings-DSL, to ease
+the task of writing such packages and keeping some consistency between
+them. You can use it to build your own low level packages or just an
+interface to a C library you need.
+
+The issue tracking system is the recommended way to get in touch for
+questions, bug reports and suggestions:
+
+http://bitbucket.org/mauricio/bindings-dsl/issues
