@@ -26,7 +26,7 @@ cabal init
 
 The resulting cabal file, after we
 have edited the necessary fields, can be seen at the
-[[repository|https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/regex-example.cabal]].
+[[repository|https://github.com/jwiegley/bindings-dsl/tree/master/regex-example/regex-example.cabal]].
 Note that there's no need to request the Foreign Funtion Interface
 extension or add bindings-DSL as a dependency. You do have to add
 {{{bindings-posix}}} as a dependency, which you may need to install
@@ -35,7 +35,7 @@ first with {{{cabal install bindings-posix}}}.
 ----
 
 Since we will name our module RegexExample, we will have a corresponding
-[[src/RegexExample.hs|https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/src/RegexExample.hs]]
+[[src/RegexExample.hs|https://github.com/jwiegley/bindings-dsl/tree/master/regex-example/src/RegexExample.hs]]
 file, at which we'll now look in detail. You may want to keep Posix
 [[documentation|http://pubs.opengroup.org/onlinepubs/9699919799/functions/regcomp.html]]
 open for comparison while reading it.
@@ -215,5 +215,5 @@ readProcess "ncat" ["www.w3.org", "80"] "GET / HTTP/1.1\nHost: www.w3.org\n\n" >
 
 If you think something could be improved or
 corrected in this tutorial, feel free to open an
-[[issue|http://bitbucket.org/mauricio/bindings-dsl/issues]] ticket
+[[issue|https://github.com/jwiegley/bindings-dsl/issues]] ticket
 about it.

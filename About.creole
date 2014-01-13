@@ -12,4 +12,4 @@ interface to a C library you need.
 The issue tracking system is the recommended way to get in touch for
 questions, bug reports and suggestions:
 
-http://bitbucket.org/mauricio/bindings-dsl/issues
+[[https://github.com/jwiegley/bindings-dsl/issues]]

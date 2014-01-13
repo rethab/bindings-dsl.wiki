@@ -2,9 +2,9 @@
 
 There are bindings-* packages available
 in bindings-DSL repository. Their source code (like
-[[bindings-sqlite3|https://bitbucket.org/mauricio/bindings-dsl/src/master/bindings-sqlite3]]
+[[bindings-sqlite3|https://github.com/jwiegley/bindings-dsl/tree/master/bindings-sqlite3]]
 or
-[[bindings-glib|https://bitbucket.org/mauricio/bindings-dsl/src/master/bindings-glib]])
+[[bindings-glib|https://github.com/jwiegley/bindings-dsl/tree/master/bindings-glib]])
 can be used as an example of how to use its macro set.
 
 === [[Predefined constants|DetailedBindingsDSLDocumentation/PredefinedConstants]]
