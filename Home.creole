@@ -4,28 +4,28 @@
 
 === Tutorial
 
-First, we [[TutorialCreate|create]] an interface to Posix API. The
-[[http://hackage.haskell.org/package/bindings-posix|result]] can be seen
+First, we [[create|TutorialCreate]] an interface to Posix API. The
+[[result|http://hackage.haskell.org/package/bindings-posix]] can be seen
 on Hackage. Then, we build a simple
-[[http://en.wikipedia.org/wiki/Regular_expression|regular expression]]
-parser on top of that API to show you [[TutorialUse|how to use it]].
+[[regular expression|http://en.wikipedia.org/wiki/Regular_expression]]
+parser on top of that API to show you [[how to use it|TutorialUse]].
 
-=== [[DetailedBindingsDSLDocumentation|Detailed bindings-DSL documentation]]
+=== [[Detailed bindings-DSL documentation|DetailedBindingsDSLDocumentation]]
 
 === References
 
-* Haskell [[http://www.haskell.org|homepage]] and [[http://www.haskell.org/onlinereport/haskell2010/haskellch8.html|foreign function interface]].
+* Haskell [[homepage|http://www.haskell.org]] and [[http://www.haskell.org/onlinereport/haskell2010/haskellch8.html|foreign function interface]].
 
-* [[http://hackage.haskell.org|Hackage]]
+* [[Hackage|http://hackage.haskell.org]]
 
-* [[http://www.haskell.org/cabal|Cabal]]
+* [[Cabal|http://www.haskell.org/cabal]]
 
 === Tools
 
 bindings-DSL is based on
-[[http://hackage.haskell.org/package/hsc2hs|hsc2hs]].  John Wiegley
-has created [[http://hackage.haskell.org/package/c2hsc|c2hsc]] (not to
-be confused with [[http://hackage.haskell.org/package/c2hs|c2hs]]),
+[[hsc2hs|http://hackage.haskell.org/package/hsc2hs]].  John Wiegley
+has created [[c2hsc|http://hackage.haskell.org/package/c2hsc]] (not to
+be confused with [[c2hs|http://hackage.haskell.org/package/c2hs]]),
 a tool for automatically generating bindings-DSL files from C files,
 with the goal of solving "the hardest 80% of the problem of creating an
 FFI library."  It does not handle entries related to the C pre-processor
@@ -34,7 +34,7 @@ present (jan/2014), according to him, there are currently known issues
 with typedef'd enums, and recognizing function pointer typedefs correctly
 as callbacks, but otherwise it is in regular use by the hlibgit2 project
 and a few other projects as well. There are usage instructions and an
-issue tracker at its [[https://github.com/jwiegley/c2hsc|project page]]
+issue tracker at its [[project page|https://github.com/jwiegley/c2hsc]]
 at github.
 
 === News
@@ -49,4 +49,4 @@ multi-dimensional array fields, which had their sizes underestimated.
 
 * 2012/september: Fixed values of alignments in
 Storable instances; marked #gobject as deprecated, see
-[[https://github.com/Yuras/bindings-gobject|bindings-gobject]].
+[[bindings-gobject|https://github.com/Yuras/bindings-gobject]].

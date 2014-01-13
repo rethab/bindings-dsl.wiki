@@ -4,100 +4,100 @@
 
 Include the header file from //bindings-DSL//
 package containing all macro definitions.
-[[ModuleHeader|//More...//]]
+[[//More...//|ModuleHeader]]
 
 === ~#strict_import
 
 Imports all Haskell modules needed by
-bindings-DSL. [[ModuleHeader|//More...//]]
+bindings-DSL. [[//More...//|ModuleHeader]]
 
 === ~#include <bindings.cmacros.h>
 
 Used in C source code, imports bindings-DSL
-C macros. [[ModuleHeader|//More...//]]
+C macros. [[//More...//|ModuleHeader]]
 
 === ~#num
 
 Maps constants to values of types that are //Num// instances.
-[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
 
 === ~#fractional
 
 Maps constants to values of types that are //Fractional// instances.
-[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
 
 === ~#pointer
 
 Maps constants to values of type //forall a. Ptr a//.
-[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
 
 === ~#function_pointer
 
 Maps constants to values of type //forall a. FunPtr a//.
-[[DetailedBindingsDSLDocumentation/PredefinedConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
 
 === ~#ccall
 
 Describe foreign functions.
-[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
 
 === ~#callconv
 
 Describe foreign functions, allowing a choice of calling convention.
-[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
 
 === ~#cinline
 
 Describe foreign functions that are inlined functions or macros.
-[[DetailedBindingsDSLDocumentation/FunctionsAndMacros|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
 
 === ~#globalvar
 
 Describe global variables.
-[[DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants]]
 
 === ~#globalarray
 
 Describe global variables that are arrays.
-[[DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants]]
 
 === ~#integral_t
 
 Describe foreign types that maps naturally to integer types.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#opaque_t
 
 Describe incomplete types.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#synonym_t
 
 Declare foreign type names that are actually
 just synonyms for other foreign types.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#callback_t
 
 Describes function pointer types. ({{{#callback}}}
 is a deprecated name for {{{#callback_t}}}.)
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#starttype, #stoptype, #field
 
 Used to describe structures.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#array_field
 
 Alternative to //#field// that is used to
 describe array fields.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 
 === ~#flexible_array_member
 
 Alternative to //#field// that is used to
 mimic the //flexible array member// feature
 as introduced by C99 ISO standard.
-[[DetailedBindingsDSLDocumentation/Types|//More...//]]
+[[//More...//|DetailedBindingsDSLDocumentation/Types]]
 

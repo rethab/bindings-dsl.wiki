@@ -4,13 +4,13 @@ We will use bindings-posix package to build a simple
 and easy to use (and inefficient) Haskell interface. Your bread and butter
 while using C code in Haskell will be the {{{Foreign}}}
 modules. In this example, you should pay special attention to
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-C.html|Foreign.C]],
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-C-String.html|Foreign.C.String]],
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-Marshall-Alloc.html|Foreign.Marshall.Alloc]],
+[[Foreign.C|http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-C.html]],
+[[Foreign.C.String|http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-C-String.html]],
+[[Foreign.Marshall.Alloc|http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-Marshall-Alloc.html]],
 and
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-Ptr.html|Foreign.Ptr]].
+[[Foreign.Ptr|http://hackage.haskell.org/packages/archive/base/latest/doc/html/Foreign-Ptr.html]].
 You may also take a look at
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/Data-Bits.html|Data.Bits]]
+[[Data.Bits|http://hackage.haskell.org/packages/archive/base/latest/doc/html/Data-Bits.html]]
 for operators on bits (like {{{.|.}}}) that are useful when dealing
 with flags.
 
@@ -26,7 +26,7 @@ cabal init
 
 The resulting cabal file, after we
 have edited the necessary fields, can be seen at the
-[[https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/regex-example.cabal|repository]].
+[[repository|https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/regex-example.cabal]].
 Note that there's no need to request the Foreign Funtion Interface
 extension or add bindings-DSL as a dependency. You do have to add
 {{{bindings-posix}}} as a dependency, which you may need to install
@@ -35,9 +35,9 @@ first with {{{cabal install bindings-posix}}}.
 ----
 
 Since we will name our module RegexExample, we will have a corresponding
-[[https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/src/RegexExample.hs|src/RegexExample.hs]]
+[[src/RegexExample.hs|https://bitbucket.org/mauricio/bindings-dsl/src/master/regex-example/src/RegexExample.hs]]
 file, at which we'll now look in detail. You may want to keep Posix
-[[http://pubs.opengroup.org/onlinepubs/9699919799/functions/regcomp.html|documentation]]
+[[documentation|http://pubs.opengroup.org/onlinepubs/9699919799/functions/regcomp.html]]
 open for comparison while reading it.
 
 ----
@@ -85,14 +85,14 @@ Posix requires that calls to the regular expression parsing function
 to fill and then free a {{{regex_t}}} structure. After filling a
 {{{regex_t}}} structure using {{{regcomp}}} and checking for a possible
 error, the {{{withRegex}}} function makes use of {{{finally}}}, from
-[[http://hackage.haskell.org/package/base/docs/Control-Exception.html|Control.Exception]],
+[[Control.Exception|http://hackage.haskell.org/package/base/docs/Control-Exception.html]],
 to encapsulate that requirement, ensuring that {{{regfree}}} will be
 called even if an exception is thrown. There are other solutions to the
 same problem, including specific monad transformers.
 
 Note the use of flags {{{REG_EXTENDED}}} and {{{REG_NEWLINE}}}
 in the call to {{{regcomp}}}, which says that we want
-[[http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html#tag_09_04|extended]]
+[[extended|http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap09.html#tag_09_04]]
 regular expressions and the possibility of matching the start and end
 of lines with {{{^}}} and {{{$}}} special characters.
 
@@ -124,7 +124,7 @@ for regular expression matches.
 
 The main engine, {{{findMatches}}}, will make
 use of a stack of two monad transformers from
-[[http://hackage.haskell.org/package/transformers|transformers]]
+[[transformers|http://hackage.haskell.org/package/transformers]]
 package. {{{WriterT}}} gives us a {{{tell}}} function which allows
 us to accumulate data (here in the form of {{{[String]}}}) as we go
 through some computation, and get the result at the end. {{{MaybeT}}}
@@ -189,13 +189,13 @@ Our last trick is the use of {{{unsafePerformIO}}},
 allowing {{{parseLine}}} to be used outside IO monads
 after beeing mapped by {{{parse}}} to each line of input. As
 the name implies, {{{unsafePerformIO}}} is potentially unsafe.
-[[http://hackage.haskell.org/packages/archive/base/latest/doc/html/System-IO-Unsafe.html|Read]]
+[[Read|http://hackage.haskell.org/packages/archive/base/latest/doc/html/System-IO-Unsafe.html]]
 about it before using it. It's usually better to test your code without
 it first.
 
 ----
 
-Our example is ready. Let's test it. (You'll need [[http://nmap.org|nmap]]
+Our example is ready. Let's test it. (You'll need [[nmap|http://nmap.org]]
 installed for the last command.)
 
 {{{
@@ -215,5 +215,5 @@ readProcess "ncat" ["www.w3.org", "80"] "GET / HTTP/1.1\nHost: www.w3.org\n\n" >
 
 If you think something could be improved or
 corrected in this tutorial, feel free to open an
-[[http://bitbucket.org/mauricio/bindings-dsl/issues|issue]] ticket
+[[issue|http://bitbucket.org/mauricio/bindings-dsl/issues]] ticket
 about it.

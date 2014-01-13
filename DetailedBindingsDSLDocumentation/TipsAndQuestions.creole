@@ -46,9 +46,9 @@ with (C'union_example 0 0 0) $ \ptr -> do
 === How can I deal with Windows libraries using {{{stdcall}}}? ===
 
 If you are using bindings-DSL to write bindings to a
-[[http://en.wikipedia.org/wiki/Windows|Windows]] library, you should be
+[[Windows|http://en.wikipedia.org/wiki/Windows]] library, you should be
 careful about its
-[[http://en.wikipedia.org/wiki/Calling_convention|calling convention]].
+[[calling convention|http://en.wikipedia.org/wiki/Calling_convention]].
 Setting {{{stdcall}}} to all functions in
 a library interface is an usual (although not required) practice
 in that operating system. So, bindings-DSL recognizes a macro named

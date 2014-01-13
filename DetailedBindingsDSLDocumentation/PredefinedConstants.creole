@@ -118,5 +118,5 @@ global arrays.
 }}}
 
 You can see details on that looking at the documentation
-section dealing with [[DetailedUsageGuide/GlobalVariablesAndConstants|global variables]].
+section dealing with [[global variables|DetailedUsageGuide/GlobalVariablesAndConstants]].
 

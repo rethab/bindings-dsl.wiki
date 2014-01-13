@@ -97,7 +97,7 @@ to functions in the form //:: Ptr -> CSize -> IO ()//,
 which can be passed to C function bindings in places
 where a //void(*)(void*,size_t)// function pointer would be
 expected. You also get //wrapper// and //dynamic// functions (as
-[[http://www.haskell.org/onlinereport/haskell2010/haskellch8.html#x15-1610008.5|defined]]
+[[defined|http://www.haskell.org/onlinereport/haskell2010/haskellch8.html#x15-1610008.5]]
 in Haskell report) to convert between such function pointers and
 compatible Haskell functions, respectively named after the callback type
 with prefixes {{{mk'}}} and {{{mK'}}}.
