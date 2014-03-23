@@ -7,14 +7,14 @@ or
 [[bindings-glib|https://github.com/jwiegley/bindings-dsl/tree/master/bindings-glib]])
 can be used as an example of how to use its macro set.
 
-=== [[Predefined constants|DetailedBindingsDSLDocumentation/PredefinedConstants]]
+=== [[Predefined constants|PredefinedConstants]]
 
-=== [[Functions and macros|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
+=== [[Functions and macros|FunctionsAndMacros]]
 
-=== [[Global variables and constants|DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants]]
+=== [[Global variables and constants|GlobalVariablesAndConstants]]
 
-=== [[Types|DetailedBindingsDSLDocumentation/Types]]
+=== [[Types|Types]]
 
-=== [[Macro reference|DetailedBindingsDSLDocumentation/MacroReference]]
+=== [[Macro reference|MacroReference]]
 
-=== [[Tips and questions|DetailedBindingsDSLDocumentation/TipsAndQuestions]]
+=== [[Tips and questions|TipsAndQuestions]]
