@@ -33,7 +33,7 @@ Both will be set to expect the default calling convention
 for your system C compiler. Haskell FFI, though, also allows other
 calling conventions to be used, and lists a few identifiers to
 represent them, like //stdcall// for Pascal convention. If
-you want an explicity calling convention instead of {{{ccall}}}
+you want an explicit calling convention instead of {{{ccall}}}
 default, you can use {{{#callconv}}}.
 
 {{{
