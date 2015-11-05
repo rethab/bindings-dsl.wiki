@@ -155,8 +155,8 @@ Then the following is a valid declaration.
 #field n , CInt
 #field calc , FunPtr (Ptr <test> -> CDouble -> CInt -> IO CDouble)
 #field sub[0].z , Ptr CLong
-#field sub[0].test , Ptr <test>
-#field sub[2].test , Ptr <test>
+#field sub[0].s , Ptr <test>
+#field sub[2].s , Ptr <test>
 #field sub[3].z , Ptr CLong
 #stoptype
 }}}
