@@ -19,85 +19,85 @@ C macros. [[//More...//|ModuleHeader]]
 === ~#num
 
 Maps constants to values of types that are //Num// instances.
-[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
+[[//More...//|PredefinedConstants]]
 
 === ~#fractional
 
 Maps constants to values of types that are //Fractional// instances.
-[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
+[[//More...//|PredefinedConstants]]
 
 === ~#pointer
 
 Maps constants to values of type //forall a. Ptr a//.
-[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
+[[//More...//|PredefinedConstants]]
 
 === ~#function_pointer
 
 Maps constants to values of type //forall a. FunPtr a//.
-[[//More...//|DetailedBindingsDSLDocumentation/PredefinedConstants]]
+[[//More...//|PredefinedConstants]]
 
 === ~#ccall
 
 Describe foreign functions.
-[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
+[[//More...//|FunctionsAndMacros]]
 
 === ~#callconv
 
 Describe foreign functions, allowing a choice of calling convention.
-[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
+[[//More...//|FunctionsAndMacros]]
 
 === ~#cinline
 
 Describe foreign functions that are inlined functions or macros.
-[[//More...//|DetailedBindingsDSLDocumentation/FunctionsAndMacros]]
+[[//More...//|FunctionsAndMacros]]
 
 === ~#globalvar
 
 Describe global variables.
-[[//More...//|DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants]]
+[[//More...//|GlobalVariablesAndConstants]]
 
 === ~#globalarray
 
 Describe global variables that are arrays.
-[[//More...//|DetailedBindingsDSLDocumentation/GlobalVariablesAndConstants]]
+[[//More...//|GlobalVariablesAndConstants]]
 
 === ~#integral_t
 
 Describe foreign types that maps naturally to integer types.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#opaque_t
 
 Describe incomplete types.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#synonym_t
 
 Declare foreign type names that are actually
 just synonyms for other foreign types.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#callback_t
 
 Describes function pointer types. ({{{#callback}}}
 is a deprecated name for {{{#callback_t}}}.)
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#starttype, #stoptype, #field
 
 Used to describe structures.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#array_field
 
 Alternative to //#field// that is used to
 describe array fields.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
 === ~#flexible_array_member
 
 Alternative to //#field// that is used to
 mimic the //flexible array member// feature
 as introduced by C99 ISO standard.
-[[//More...//|DetailedBindingsDSLDocumentation/Types]]
+[[//More...//|Types]]
 
