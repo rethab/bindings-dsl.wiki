@@ -21,9 +21,17 @@ C macros. [[//More...//|ModuleHeader]]
 Maps constants to values of types that are //Num// instances.
 [[//More...//|PredefinedConstants]]
 
+=== ~#num_pattern
+Maps constants to pattern synonyms of types that are //Num// instances. Similar to `#num`, except that this feature is only enabled on recent versions of GHC that support the `-XPatternSynonyms` extension.
+[[//More...//|PredefinedConstants]]
+
 === ~#fractional
 
 Maps constants to values of types that are //Fractional// instances.
+[[//More...//|PredefinedConstants]]
+
+=== ~#fractional_pattern
+Maps constants to pattern synonyms of types that are //Fractional// instances. Similar to `#fractional`, except that this feature is only enabled on recent versions of GHC that support the `-XPatternSynonyms` extension.
 [[//More...//|PredefinedConstants]]
 
 === ~#pointer
