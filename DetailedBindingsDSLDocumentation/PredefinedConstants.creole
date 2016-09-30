@@ -78,23 +78,31 @@ This will generate something like:
 
 {{{
 pattern C'NUMBER :: (Eq a, Num a) => a
-C'NUMBER = 3
+pattern C'NUMBER <- ((== 3) -> True) where
+  C'NUMBER = 3
 
 pattern C'OTHER :: (Eq a, Num a) => a
-C'OTHER = 35
+pattern C'OTHER <- ((== 35) -> True) where
+  C'NUMBER = 35
 
 pattern C'BEGINNING :: (Eq a, Num a) => a
-C'BEGINNING = 0
+pattern C'BEGINNING <- ((== 0) -> True) where
+  C'NUMBER = 0
 
 pattern C'MIDDLE :: (Eq a, Num a) => a
-C'MIDDLE = 1
+pattern C'MIDDLE <- ((== 1) -> True) where
+  C'NUMBER = 1
 
 pattern C'AFTER_MIDDLE :: (Eq a, Num a) => a
-C'AFTER_MIDDLE = 2
+pattern C'AFTER_MIDDLE <- ((== 2) -> True) where
+  C'NUMBER = 2
 
 pattern C'LAST :: (Eq a, Num a) => a
-C'LAST = 3
+pattern C'LAST <- ((== 3) -> True) where
+  C'NUMBER = 3
 }}}
+
+This requires enabling the {{{-XViewPatterns}}} and {{{-XPatternSynonyms}}} extensions.
 
 ----
 
@@ -137,6 +145,7 @@ On GHC 7.8 and later, you can alternatively use {{{#fractional_pattern}}} to gen
 
 {{{
 #fractional_pattern HALF
+#fractional_pattern ONE_THIRD
 #fractional_pattern almost_pi
 }}}
 
@@ -144,10 +153,23 @@ This will generate something like:
 
 {{{
 pattern C'HALF :: (Eq a, Fractional a) => a
-pattern C'HALF = 0.5
+pattern C'HALF <- ((== 0.5) -> True) where
+  C'HALF = 0.5
+
+pattern C'ONE_THIRD :: (Eq a, Fractional a) => a
+pattern C'ONE_THIRD <- ((== (1.0/3.0)) -> True) where
+  C'ONE_THIRD = (1.0/3.0)
 
 pattern C'almost_pi :: (Eq a, Fractional a) => a
-pattern C'almost_pi = 3.14
+pattern C'almost_pi <- ((== 3.14) -> True) where
+  C'HALF = 3.14
+}}}
+
+This requires enabling the {{{-XViewPatterns}}} and {{{-XPatternSynonyms}}} extensions. Here, it is evident why {{{-XViewPatterns}}} is required, as one cannot define a bidirectional pattern synonym like:
+
+{{{
+pattern C'ONE_THIRD :: (Eq a, Fractional a) => a
+pattern C'ONE_THIRD = (1.0/3.0)
 }}}
 
 ----
