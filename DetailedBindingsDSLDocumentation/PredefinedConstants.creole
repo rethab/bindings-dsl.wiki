@@ -36,10 +36,65 @@ The code above is mapped to the following macros.
 Such C language values are usually quite flexible when attributed
 to variables or used in expressions. //#num// respects that,
 and all those values are typed in Haskell as //forall a. Num a
-~=~> a//. The limits for constants defined with //#num// are the
+~=~> a//. As an example, the above code would produce something like:
+
+{{{
+c'NUMBER :: Num a => a
+c'NUMBER = 3
+
+c'OTHER :: Num a => a
+c'OTHER = 35
+
+c'BEGINNING :: Num a => a
+c'BEGINNING = 0
+
+c'MIDDLE :: Num a => a
+c'MIDDLE = 1
+
+c'AFTER_MIDDLE :: Num a => a
+c'AFTER_MIDDLE = 2
+
+c'LAST :: Num a => a
+c'LAST = 3
+}}}
+
+The limits for constants defined with //#num// are the
 smaller number a maximum size integer from your build environment
 can hold, for the lower bound, and the bigger number a maximum size
 unsigned integer can hold, for the upper bound.
+
+On GHC 7.8 and later, you can alternatively use {{{#num_pattern}}} to generate numeric pattern synonyms instead of functions. To illustrate, the above example can also be written as:
+
+{{{
+#num_pattern NUMBER
+#num_pattern OTHER
+#num_pattern BEGINNING
+#num_pattern MIDDLE
+#num_pattern AFTER_MIDDLE
+#num_pattern LAST
+}}}
+
+This will generate something like:
+
+{{{
+pattern C'NUMBER :: (Eq a, Num a) => a
+C'NUMBER = 3
+
+pattern C'OTHER :: (Eq a, Num a) => a
+C'OTHER = 35
+
+pattern C'BEGINNING :: (Eq a, Num a) => a
+C'BEGINNING = 0
+
+pattern C'MIDDLE :: (Eq a, Num a) => a
+C'MIDDLE = 1
+
+pattern C'AFTER_MIDDLE :: (Eq a, Num a) => a
+C'AFTER_MIDDLE = 2
+
+pattern C'LAST :: (Eq a, Num a) => a
+C'LAST = 3
+}}}
 
 ----
 
