@@ -115,10 +115,40 @@ Use //#fractional// for such values.
 #fractional almost_pi
 }}}
 
+This will generate something like:
+
+{{{
+c'HALF :: Fractional a => a
+c'HALF = 0.5
+
+c'ONE_THIRD :: Fractional a => a
+c'ONE_THIRD = (1.0/3.0)
+
+c'almost_pi :: Fractional a => a
+c'almost_pi = 3.14
+}}}
+
 The lower and upper bound for values in //#fractional// are the
 same as the limits of //long double// in your build environment.
 All values described with //#fractional// are typed in Haskell as
 //forall a. Fractional a ~=> a//.
+
+On GHC 7.8 and later, you can alternatively use {{{#fractional_pattern}}} to generate fractional pattern synonyms instead of functions. To illustrate, the above example can also be written as:
+
+{{{
+#fractional_pattern HALF
+#fractional_pattern almost_pi
+}}}
+
+This will generate something like:
+
+{{{
+pattern C'HALF :: (Eq a, Fractional a) => a
+pattern C'HALF = 0.5
+
+pattern C'almost_pi :: (Eq a, Fractional a) => a
+pattern C'almost_pi = 3.14
+}}}
 
 ----
 
