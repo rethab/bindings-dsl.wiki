@@ -2,48 +2,48 @@
 
 === ~#include <bindings.dsl.h>
 
-Include the header file from //bindings-DSL//
+Include the header file from {{{bindings-DSL}}}
 package containing all macro definitions.
 [[//More...//|ModuleHeader]]
 
 === ~#strict_import
 
 Imports all Haskell modules needed by
-bindings-DSL. [[//More...//|ModuleHeader]]
+{{{bindings-DSL}}}. [[//More...//|ModuleHeader]]
 
 === ~#include <bindings.cmacros.h>
 
-Used in C source code, imports bindings-DSL
+Used in C source code, imports {{{bindings-DSL}}}
 C macros. [[//More...//|ModuleHeader]]
 
 === ~#num
 
-Maps constants to values of types that are //Num// instances.
+Maps constants to values of types that are {{{Num}}} instances.
 [[//More...//|PredefinedConstants]]
 
 === ~#num_pattern
 
-Maps constants to pattern synonyms of types that are //Num// instances. Similar to //#num//, except that this feature is only enabled on recent versions of GHC that support the //-XPatternSynonyms// extension.
+Maps constants to pattern synonyms of types that are {{{Num}}} instances. Similar to {{{#num}}}, except that this feature is only enabled on recent versions of GHC that support the {{{-XPatternSynonyms}}} extension.
 [[//More...//|PredefinedConstants]]
 
 === ~#fractional
 
-Maps constants to values of types that are //Fractional// instances.
+Maps constants to values of types that are {{{Fractional}}} instances.
 [[//More...//|PredefinedConstants]]
 
 === ~#fractional_pattern
 
-Maps constants to pattern synonyms of types that are //Fractional// instances. Similar to //#fractional//, except that this feature is only enabled on recent versions of GHC that support the //-XPatternSynonyms// extension.
+Maps constants to pattern synonyms of types that are {{{Fractional}}} instances. Similar to {{{#fractional}}}, except that this feature is only enabled on recent versions of GHC that support the {{{-XPatternSynonyms}}} extension.
 [[//More...//|PredefinedConstants]]
 
 === ~#pointer
 
-Maps constants to values of type //forall a. Ptr a//.
+Maps constants to values of type {{{forall a. Ptr a}}}.
 [[//More...//|PredefinedConstants]]
 
 === ~#function_pointer
 
-Maps constants to values of type //forall a. FunPtr a//.
+Maps constants to values of type {{{forall a. FunPtr a}}}.
 [[//More...//|PredefinedConstants]]
 
 === ~#ccall
@@ -100,13 +100,13 @@ Used to describe structures.
 
 === ~#array_field
 
-Alternative to //#field// that is used to
+Alternative to {{{#field}}} that is used to
 describe array fields.
 [[//More...//|Types]]
 
 === ~#flexible_array_member
 
-Alternative to //#field// that is used to
+Alternative to {{{#field}}} that is used to
 mimic the //flexible array member// feature
 as introduced by C99 ISO standard.
 [[//More...//|Types]]
