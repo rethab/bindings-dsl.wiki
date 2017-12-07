@@ -21,7 +21,7 @@ You can see our package description
 [[here|https://github.com/jwiegley/bindings-dsl/tree/master/bindings-posix/bindings-posix.cabal]]. Let's check a few important points.
 
 {{{
-  extensions:
+  default-extensions:
     ForeignFunctionInterface
 }}}
 
